@@ -19,6 +19,8 @@ public class LubanApplication {
                 } else {
                     runByJar(args[1], args[2], args[3]);
                 }
+            }else {
+                System.out.println("该工具 "+toolName+" 暂不支持，请检查输入。");
             }
         } else {
             printInfo();
@@ -39,5 +41,4 @@ public class LubanApplication {
         System.out.println("  命令：java -jar luban-0.0.1-SNAPSHOT.jar jmeter report [reportFileName] [reportFilePath]");
         System.out.println("  示例：java -jar luban-0.0.1-SNAPSHOT.jar jmeter report report.xlsx /home/test");
     }
-
 }
