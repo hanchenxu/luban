@@ -16,7 +16,8 @@ public class JmxUtil {
      * @return
      */
     public static String readJmxFileToExecuteFile(File jmxFile) {
-
+        String jmxFileName = jmxFile.getName();
+        System.out.println("读取到的Jmx文件名称为：" + jmxFileName);
         // 创建saxReader对象
         SAXReader reader = new SAXReader();
         try {
@@ -26,7 +27,7 @@ public class JmxUtil {
             Element testPlan = root.element("hashTree").element("TestPlan");
             String testPlanName = testPlan.attributeValue("testname");
 
-            System.out.println("读取到的Jmx文件名称为：" + testPlanName);
+            System.out.println("开始处理的测试计划名称为：" + testPlanName);
 
             Element threadGroup = root.element("hashTree").element("hashTree").element("ThreadGroup");
             String threadGroupName = threadGroup.attributeValue("testname");
@@ -48,11 +49,9 @@ public class JmxUtil {
 
             // 新的可被调度执行的 jmx 文件 和 调度用 shell 脚本构造
             String publicPath = ConfigUtil.get("run.file.directory");
-            String fileName = jmxFile.getName();
-            String testPath = publicPath + "/" + fileName.substring(0, fileName.lastIndexOf(".")) + "-" + System.currentTimeMillis();
+            String testPath = publicPath + "/" + jmxFileName.substring(0, jmxFileName.lastIndexOf(".")) + "-" + System.currentTimeMillis();
             File testDir = new File(testPath);
             testDir.mkdir();
-
 
             boolean createExecuteJmxResult = createExecuteJmxFile(testDir, root);
             boolean createExecuteShellResult = createExecuteShellFile(testDir);

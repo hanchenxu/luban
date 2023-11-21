@@ -20,6 +20,21 @@ public class MainRun {
         System.out.println("==========性能测试脚本处理工具执行结束==========");
     }
 
+    public static void runByJar(String runType,String jmxOrReportFile,String configFileOrReportPath){
+        System.out.println("==========性能测试脚本处理工具执行开始==========");
+        String runResult = "";
+        if(runType.equals("test")){
+            System.out.println("开始构造可被调度的 jmx 文件 和 调度用 shell 脚本");
+            runResult = createExecuteFile(jmxOrReportFile,configFileOrReportPath);
+        }
+        if(runType.equals("report")){
+            System.out.println("开始将多次执行结果汇总生成excel");
+            runResult = createReportFile(jmxOrReportFile,configFileOrReportPath);
+        }
+        System.out.println(runResult);
+        System.out.println("==========性能测试脚本处理工具执行结束==========");
+    }
+
     /***
      * 根据输入的jmx文件和配置文件，生成新的可被调度执行的jmx文件和调度shell脚本
      * @param jmxFileName

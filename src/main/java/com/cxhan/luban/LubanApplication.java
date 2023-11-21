@@ -3,11 +3,41 @@ package com.cxhan.luban;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import static com.cxhan.luban.jmeter.MainRun.runByJar;
+
 @SpringBootApplication
 public class LubanApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(LubanApplication.class, args);
+//        SpringApplication.run(LubanApplication.class, args);
+        int argsLength = args.length;
+        if (argsLength > 0) {
+            String toolName = args[0];
+            if (toolName.equals("jmeter")) {
+                if (argsLength != 4) {
+                    jmeterToolPrintInfo();
+                } else {
+                    runByJar(args[1], args[2], args[3]);
+                }
+            }
+        } else {
+            printInfo();
+        }
+    }
+
+    public static void printInfo() {
+        System.out.println("通过执行java -jar luban-0.0.1-SNAPSHOT.jar [toolName] [...参数] 的方式使用工具，目前toolName的选项有：");
+        System.out.println("jmeter - 对应工具：Jmeter性能测试脚本处理工具");
+    }
+
+    public static void jmeterToolPrintInfo() {
+        System.out.println("=》=》=》=》Jmeter性能测试脚本处理工具介绍《=《=《=《=");
+        System.out.println("功能1：构造可被调度的 jmx 文件 和 调度用 shell 脚本");
+        System.out.println("  命令：java -jar luban-0.0.1-SNAPSHOT.jar jmeter test [jmxFileName] [runConfigPath]");
+        System.out.println("  示例：java -jar luban-0.0.1-SNAPSHOT.jar jmeter test /home/test/demo.jmx /home/test/runConfig.properties");
+        System.out.println("功能2：将多次执行结果汇总生成excel");
+        System.out.println("  命令：java -jar luban-0.0.1-SNAPSHOT.jar jmeter report [reportFileName] [reportFilePath]");
+        System.out.println("  示例：java -jar luban-0.0.1-SNAPSHOT.jar jmeter report report.xlsx /home/test");
     }
 
 }
