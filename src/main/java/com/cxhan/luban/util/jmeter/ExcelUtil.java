@@ -1,4 +1,4 @@
-package com.cxhan.luban.jmeter;
+package com.cxhan.luban.util.jmeter;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;

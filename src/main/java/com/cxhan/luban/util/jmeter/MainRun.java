@@ -1,4 +1,4 @@
-package com.cxhan.luban.jmeter;
+package com.cxhan.luban.util.jmeter;
 
 import java.io.File;
 import java.util.Map;
@@ -7,15 +7,15 @@ public class MainRun {
     public static void main(String[] args) {
         System.out.println("==========性能测试脚本处理工具执行开始==========");
         String jmxFile = "/Users/hancx/Desktop/demo.jmx";
-        String configFile = "/Users/hancx/myProject/luban/src/main/java/com/cxhan/luban/jmeter/runConfig.properties";
+        String configFile = "/Users/hancx/myProject/luban/src/main/java/com/cxhan/luban/config/jmeterRunConfig.properties";
         String runResult = "";
         // 构造可被调度的 jmx 文件 和 调度用 shell 脚本
-//        runResult = createExecuteFile(jmxFile,configFile);
+        runResult = createExecuteFile(jmxFile,configFile);
 
         // 将多次执行结果汇总生成excel
         String reportFileName = "report.xlsx";
         String reportDir = "/Users/hancx/Desktop/demo-1700479766921";
-        runResult = createReportFile(reportFileName,reportDir);
+//        runResult = createReportFile(reportFileName,reportDir);
         System.out.println(runResult);
         System.out.println("==========性能测试脚本处理工具执行结束==========");
     }

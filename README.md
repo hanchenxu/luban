@@ -11,4 +11,4 @@
 本工具主要功能点有2个：
 - 构造可被调度的 jmx 文件 和 调度用 shell 脚本
 - 将多次执行结果汇总生成excel
-- [详情请查看](/src/main/java/com/cxhan/luban/jmeter/README.md)
+- [详情请查看](/com/cxhan/luban/util/jmeter/README.md)

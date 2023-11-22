@@ -1,1 +1,11 @@
-
+server:
+  port: 9090
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${luban.url}:3306/luban?useUnicode=true&characterEncoding=utf-8&nullCatalogMeansCurrent=true&serverTimezone=Asia/Shanghai
+    username: ${luban.username}
+    password: ${luban.password}
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher

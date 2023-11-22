@@ -1,4 +1,4 @@
-package com.cxhan.luban.jmeter;
+package com.cxhan.luban.util.jmeter;
 
 import org.dom4j.Document;
 import org.dom4j.Element;
