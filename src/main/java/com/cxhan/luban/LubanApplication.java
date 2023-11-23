@@ -1,6 +1,5 @@
 package com.cxhan.luban;
 
-import com.cxhan.luban.model.enums.LubanSecretKey;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -11,26 +10,37 @@ import static com.cxhan.luban.util.jmeter.MainRun.runByJar;
 @MapperScan("com.cxhan.luban.mapper")
 public class LubanApplication {
     public static void main(String[] args) {
-        int argsLength = args.length;
-        if (argsLength > 0) {
-            String toolName = args[0];
-            if (toolName.equals("springboot")) {
-                SpringApplication.run(LubanApplication.class, args);
-            } else if (toolName.equals("jmeter")) {
-                if (argsLength != 4) {
-                    jmeterToolPrintInfo();
-                } else {
-                    runByJar(args[1], args[2], args[3]);
+        // 获取运行方式
+        String runType = String.valueOf(LubanApplication.class.getResource("LubanApplication.class"));
+        // 以 jar 的方式运行
+        if (runType != null && runType.startsWith("jar:")) {
+            if (args.length > 0) {
+                String toolName = args[0];
+                switch (toolName) {
+                    case "springboot":
+                        SpringApplication.run(LubanApplication.class, args);
+                        break;
+                    case "jmeter":
+                        runByJmeter(args);
+                        break;
+                    default:
+                        System.out.println("该工具 " + toolName + " 暂不支持，请检查输入。");
+                        break;
                 }
             } else {
-                System.out.println("该工具 " + toolName + " 暂不支持，请检查输入。");
+                printInfo();
             }
-        } else {
-            printInfo();
+        } else { // 从idea启动
             SpringApplication.run(LubanApplication.class, args);
-            System.out.println(LubanSecretKey.URL);
-            System.out.println(LubanSecretKey.USERNAME);
-            System.out.println(LubanSecretKey.PASSWORD);
+            System.out.println("==========服务端启动完成==========");
+        }
+    }
+
+    public static void runByJmeter(String[] args) {
+        if (args.length != 4) {
+            jmeterToolPrintInfo();
+        } else {
+            runByJar(args[1], args[2], args[3]);
         }
     }
 
