@@ -1,4 +1,6 @@
-package com.cxhan.luban.util.jmeter;
+package com.cxhan.luban.util.jmeter.util;
+
+import com.cxhan.luban.util.jmeter.util.ConfigUtil;
 
 import java.io.File;
 import java.io.FileWriter;

@@ -1,4 +1,4 @@
-package com.cxhan.luban.util.jmeter;
+package com.cxhan.luban.util.jmeter.util;
 
 import java.io.*;
 import java.nio.file.Files;

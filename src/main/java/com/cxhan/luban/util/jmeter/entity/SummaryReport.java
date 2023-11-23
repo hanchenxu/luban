@@ -1,4 +1,4 @@
-package com.cxhan.luban.util.jmeter;
+package com.cxhan.luban.util.jmeter.entity;
 
 import com.alibaba.fastjson.JSONArray;
 import lombok.Data;

@@ -1,5 +1,6 @@
-package com.cxhan.luban.util.jmeter;
+package com.cxhan.luban.util.jmeter.util;
 
+import com.cxhan.luban.util.jmeter.entity.Jmx;
 import org.dom4j.Document;
 import org.dom4j.Element;
 import org.dom4j.io.SAXReader;
