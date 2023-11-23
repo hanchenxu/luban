@@ -15,7 +15,7 @@ import lombok.experimental.Accessors;
 
 /**
  * <p>
- * 
+ * 工具实体类
  * </p>
  *
  * @author cxhan

@@ -6,7 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import static com.cxhan.luban.util.jmeter.MainRun.runByJar;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = "com.cxhan.luban")
 @MapperScan("com.cxhan.luban.mapper")
 public class LubanApplication {
     public static void main(String[] args) {
