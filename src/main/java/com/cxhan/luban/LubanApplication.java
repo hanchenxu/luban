@@ -55,7 +55,7 @@ public class LubanApplication {
         System.out.println("功能1：构造可被调度的 jmx 文件 和 调度用 shell 脚本");
         System.out.println("  命令：java -jar luban-0.0.1-SNAPSHOT.jar jmeter test [jmxFileName] [runConfigPath]");
         System.out.println("  参数：jmeter-使用jmeter工具，test-构造脚本，jmxFileName-已生成的jmx文件名称，runConfigPath-配置文件");
-        System.out.println("  示例：java -jar luban-0.0.1-SNAPSHOT.jar jmeter test /home/test/demo.jmx /home/test/jmeterRunConfig.properties");
+        System.out.println("  示例：java -jar luban-0.0.1-SNAPSHOT.jar jmeter test /home/test/demo.jmx /home/test/runConfig.properties");
         System.out.println("功能2：将多次执行结果汇总生成excel");
         System.out.println("  命令：java -jar luban-0.0.1-SNAPSHOT.jar jmeter report [reportFileName] [reportFilePath]");
         System.out.println("  参数：jmeter-使用jmeter工具，report-生成报告，reportFileName-要生成的报告的excel文件，reportFilePath-执行结果所在目录");

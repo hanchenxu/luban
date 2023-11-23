@@ -6,8 +6,8 @@ import java.util.Map;
 public class MainRun {
     public static void main(String[] args) {
         System.out.println("==========性能测试脚本处理工具执行开始==========");
-        String jmxFile = "/Users/hancx/Desktop/demo.jmx";
-        String configFile = "/Users/hancx/myProject/luban/src/main/java/com/cxhan/luban/config/jmeterRunConfig.properties";
+        String jmxFile = "src/main/java/com/cxhan/luban/util/jmeter/demo.jmx";
+        String configFile = "src/main/java/com/cxhan/luban/util/jmeter/runConfig.properties";
         String runResult = "";
         // 构造可被调度的 jmx 文件 和 调度用 shell 脚本
         runResult = createExecuteFile(jmxFile,configFile);
