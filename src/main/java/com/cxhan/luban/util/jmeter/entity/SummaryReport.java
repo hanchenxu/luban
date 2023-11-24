@@ -1,6 +1,7 @@
 package com.cxhan.luban.util.jmeter.entity;
 
 import com.alibaba.fastjson.JSONArray;
+import io.swagger.models.auth.In;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -25,32 +26,32 @@ public class SummaryReport {
     private BigDecimal sent;
     private DecimalFormat df = new DecimalFormat("##.###");
 
-    SummaryReport(JSONArray datalist) {
+    public SummaryReport(JSONArray datalist) {
         this.label = (String) datalist.get(0);
         this.samples = (Integer) datalist.get(1);
         this.fail = (Integer) datalist.get(2);
-        this.error = (BigDecimal) datalist.get(3);
-        this.average = (BigDecimal) datalist.get(4);
+        this.error = BigDecimal.valueOf(((Number) datalist.get(3)).doubleValue());
+        this.average = BigDecimal.valueOf(((Number) datalist.get(4)).doubleValue());
         try {
             this.min = (Integer) datalist.get(5);
             this.max = (Integer) datalist.get(6);
-            this.median = (BigDecimal) datalist.get(7);
-            this.pct90 = (BigDecimal) datalist.get(8);
-            this.pct95 = (BigDecimal) datalist.get(9);
-            this.pct99 = (BigDecimal) datalist.get(10);
-            this.throughput = (BigDecimal) datalist.get(11);
-            this.received = (BigDecimal) datalist.get(12);
-            this.sent = (BigDecimal) datalist.get(13);
+            this.median = BigDecimal.valueOf(((Number) datalist.get(7)).doubleValue());
+            this.pct90 = BigDecimal.valueOf(((Number) datalist.get(8)).doubleValue());
+            this.pct95 = BigDecimal.valueOf(((Number) datalist.get(9)).doubleValue());
+            this.pct99 = BigDecimal.valueOf(((Number) datalist.get(10)).doubleValue());
+            this.throughput = BigDecimal.valueOf(((Number) datalist.get(11)).doubleValue());
+            this.received = BigDecimal.valueOf(((Number) datalist.get(12)).doubleValue());
+            this.sent = BigDecimal.valueOf(((Number) datalist.get(13)).doubleValue());
         } catch (ClassCastException e) {
-            this.pct90 = (BigDecimal) datalist.get(5);
-            this.pct95 = (BigDecimal) datalist.get(6);
-            this.pct99 = (BigDecimal) datalist.get(7);
-            this.throughput = (BigDecimal) datalist.get(8);
-            this.received = (BigDecimal) datalist.get(9);
-            this.sent = (BigDecimal) datalist.get(10);
+            this.pct90 = BigDecimal.valueOf(((Number) datalist.get(5)).doubleValue());
+            this.pct95 = BigDecimal.valueOf(((Number) datalist.get(6)).doubleValue());
+            this.pct99 = BigDecimal.valueOf(((Number) datalist.get(7)).doubleValue());
+            this.throughput = BigDecimal.valueOf(((Number) datalist.get(8)).doubleValue());
+            this.received = BigDecimal.valueOf(((Number) datalist.get(9)).doubleValue());
+            this.sent = BigDecimal.valueOf(((Number) datalist.get(10)).doubleValue());
             this.min = (Integer) datalist.get(11);
             this.max = (Integer) datalist.get(12);
-            this.median = (BigDecimal) datalist.get(13);
+            this.median = BigDecimal.valueOf(((Number) datalist.get(13)).doubleValue());
         }
     }
 

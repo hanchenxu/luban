@@ -230,11 +230,9 @@ public class ExcelUtil {
         for (Object object : items) {
             JSONObject item = (JSONObject) object;
             JSONArray data = (JSONArray) item.get("data");
-            String[] dataString = new String[data.size()];
-            for (int j = 0; j < data.size(); j++) {
-                SummaryReport sum = new SummaryReport(data);
-                dataString = sum.getStringData();
-            }
+            String[] dataString;
+            SummaryReport sum = new SummaryReport(data);
+            dataString = sum.getStringData();
             datalist.add(dataString);
         }
         return datalist;
