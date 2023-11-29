@@ -20,9 +20,9 @@ public class GlobalExceptionHandler {
     /**
      * 全局默认异常处理
      */
-    @ExceptionHandler(value = Exception.class)
-    @ResponseBody
-    public R exceptionHandler(Exception e) {
-        return R.otherError(e);
-    }
+//    @ExceptionHandler(value = Exception.class)
+//    @ResponseBody
+//    public R exceptionHandler(Exception e) {
+//        return R.otherError(e);
+//    }
 }

@@ -17,7 +17,8 @@ import java.util.List;
  * @since 2023-11-22 03:24:48
  */
 @RestController
-@RequestMapping("/luban/tool")
+@RequestMapping("/tool")
+@CrossOrigin
 public class ToolController {
 
     @Autowired
