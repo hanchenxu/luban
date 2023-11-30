@@ -4,8 +4,6 @@ import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-import static com.cxhan.luban.util.jmeter.MainRun.runByJar;
-
 @SpringBootApplication(scanBasePackages = "com.cxhan.luban")
 @MapperScan("com.cxhan.luban.mapper")
 public class LubanApplication {
@@ -22,6 +20,9 @@ public class LubanApplication {
                         break;
                     case "jmeter":
                         runByJmeter(args);
+                        break;
+                    case "kafka":
+                        runByKafka(args);
                         break;
                     default:
                         System.out.println("该工具 " + toolName + " 暂不支持，请检查输入。");
@@ -40,7 +41,15 @@ public class LubanApplication {
         if (args.length != 4) {
             jmeterToolPrintInfo();
         } else {
-            runByJar(args[1], args[2], args[3]);
+            com.cxhan.luban.util.jmeter.MainRun.runByJar(args[1], args[2], args[3]);
+        }
+    }
+
+    public static void runByKafka(String[] args) {
+        if (args.length >= 3) {
+            com.cxhan.luban.util.kafka.MainRun.runByJar(args);
+        } else {
+            kafkaToolPrintInfo();
         }
     }
 
@@ -48,6 +57,7 @@ public class LubanApplication {
         System.out.println("通过执行java -jar luban-0.0.1-SNAPSHOT.jar [toolName] [...参数] 的方式使用工具，目前toolName的选项有：");
         System.out.println("springboot - 对应功能：作为后端服务启动（示例：java -jar luban-0.0.1-SNAPSHOT.jar springboot）");
         System.out.println("jmeter - 对应工具：Jmeter性能测试脚本处理工具（示例：java -jar luban-0.0.1-SNAPSHOT.jar jmeter）");
+        System.out.println("kafka - 对应工具：Kafka消息收发工具（示例：java -jar luban-0.0.1-SNAPSHOT.jar kafka）");
     }
 
     public static void jmeterToolPrintInfo() {
@@ -60,5 +70,25 @@ public class LubanApplication {
         System.out.println("  命令：java -jar luban-0.0.1-SNAPSHOT.jar jmeter report [reportFileName] [reportFilePath]");
         System.out.println("  参数：jmeter-使用jmeter工具，report-生成报告，reportFileName-要生成的报告的excel文件，reportFilePath-执行结果所在目录");
         System.out.println("  示例：java -jar luban-0.0.1-SNAPSHOT.jar jmeter report report.xlsx /home/test");
+    }
+
+    public static void kafkaToolPrintInfo() {
+        System.out.println("=》=》=》=》Kafka消息收发工具介绍《=《=《=《=");
+        System.out.println("功能1：发送消息");
+        System.out.println("  命令：java -jar luban-0.0.1-SNAPSHOT.jar kafka sendMessage [topic] [message]");
+        System.out.println("  参数：kafka-使用kafka工具，sendMessage-发送消息，topic-topicName，message-消息体");
+        System.out.println("  示例：java -jar luban-0.0.1-SNAPSHOT.jar kafka sendMessage topicName 'i am message'");
+        System.out.println("功能2：创建监听者");
+        System.out.println("  命令：java -jar luban-0.0.1-SNAPSHOT.jar kafka createConsumer [group] [topic]");
+        System.out.println("  参数：kafka-使用kafka工具，createConsumer-创建监听者，group-分组信息，topic-topic");
+        System.out.println("  示例：java -jar luban-0.0.1-SNAPSHOT.jar kafka createConsumer group-a topic-a");
+        System.out.println("功能3：移除监听者");
+        System.out.println("  命令：java -jar luban-0.0.1-SNAPSHOT.jar kafka removeConsumer [group]");
+        System.out.println("  参数：kafka-使用kafka工具，removeConsumer-移除监听者，group-分组信息");
+        System.out.println("  示例：java -jar luban-0.0.1-SNAPSHOT.jar kafka removeConsumer group-a");
+        System.out.println("功能4：删除Topic");
+        System.out.println("  命令：java -jar luban-0.0.1-SNAPSHOT.jar kafka deleteTopic [topic]");
+        System.out.println("  参数：kafka-使用kafka工具，deleteTopic-删除Topic，topic-topic");
+        System.out.println("  示例：java -jar luban-0.0.1-SNAPSHOT.jar kafka deleteTopic topic-a");
     }
 }

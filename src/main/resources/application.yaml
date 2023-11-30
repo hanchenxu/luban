@@ -14,7 +14,7 @@ spring:
     resources:
       add-mappings: false
   kafka:
-    bootstrap-servers: ${kafka.host}:9092
+    bootstrap-servers: ${luban.url}:9092
     producer:
       retries: 3
       acks: 1
