@@ -15,12 +15,12 @@ public class MainRun {
         String configFile = "src/main/java/com/cxhan/luban/util/jmeter/demo/runConfig.properties";
         String runResult = "";
         // 构造可被调度的 jmx 文件 和 调度用 shell 脚本
-        runResult = createExecuteFile(jmxFile,configFile);
+//        runResult = createExecuteFile(jmxFile,configFile);
 
         // 将多次执行结果汇总生成excel
         String reportFileName = "report.xlsx";
-        String reportDir = "src/main/java/com/cxhan/luban/util/jmeter/demo";
-//        runResult = createReportFile(reportFileName,reportDir);
+        String reportDir = "/Users/hancx/Desktop/jmeter/report";
+        runResult = createReportFile(reportFileName,reportDir);
         System.out.println(runResult);
         System.out.println("==========性能测试脚本处理工具执行结束==========");
     }

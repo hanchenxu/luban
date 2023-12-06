@@ -13,6 +13,7 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 import java.io.FileOutputStream;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 用户将多次性能测试结果汇总成一个excel表格中便于输出性能测试报告
@@ -264,6 +265,29 @@ public class ExcelUtil {
                 return 0;
             }
         });
-        return list;
+
+        List<String> groupList = new ArrayList<>();
+        List<Map.Entry<String, String[]>> resultList = new ArrayList<>();
+        // 获取取样器名称分组
+        for (int i = 0; i < list.size(); i++) {
+            Map.Entry<String, String[]> temp = list.get(i);
+            String key = temp.getKey();
+            String sampleName = key.split("_")[2];
+            if (!groupList.contains(sampleName)) {
+                groupList.add(sampleName);
+            }
+        }
+        // 按取样器名称分组写入新的list
+        for (int i = 0; i < groupList.size(); i++) {
+            String sampleName = groupList.get(i);
+            for (int j = 0; j < list.size(); j++) {
+                Map.Entry<String, String[]> temp = list.get(j);
+                String key = temp.getKey();
+                if (key.split("_")[2].equals(sampleName)) {
+                    resultList.add(temp);
+                }
+            }
+        }
+        return resultList;
     }
 }
