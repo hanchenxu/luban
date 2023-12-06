@@ -5,6 +5,7 @@ import com.cxhan.luban.util.jmeter.util.ExcelUtil;
 import com.cxhan.luban.util.jmeter.util.JmxUtil;
 
 import java.io.File;
+import java.util.List;
 import java.util.Map;
 
 public class MainRun {
@@ -65,7 +66,7 @@ public class MainRun {
         if(!file.isDirectory()){
             return "报告集合目录不是一个有效的目录，请检查";
         }
-        Map<String, String[]> data = ExcelUtil.getData(reportDir);
+        List<Map.Entry<String, String[]>> data = ExcelUtil.getData(reportDir);
         ExcelUtil.createExcel(reportDir,reportFileName, data);
         return "报告汇总完成，报告位于："+reportDir;
     }

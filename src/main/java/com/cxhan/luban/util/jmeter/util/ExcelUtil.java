@@ -45,7 +45,7 @@ public class ExcelUtil {
      * @param reportFileName excel文件名称
      * @param dataMap        excel文件内容
      */
-    public static void createExcel(String reportDir, String reportFileName, Map<String, String[]> dataMap) {
+    public static void createExcel(String reportDir, String reportFileName, List<Map.Entry<String, String[]>> dataMap) {
         // 创建新的Excel 工作簿
         XSSFWorkbook workbook = new XSSFWorkbook();
 
@@ -180,25 +180,25 @@ public class ExcelUtil {
         row3cell14.setCellValue(SENT);
 
         // 添加数据
-        Iterator<String> iterator = dataMap.keySet().iterator();
         int n = 0;
-        while (iterator.hasNext()) {
+        for (int i = 0; i < dataMap.size(); i++) {
+            Map.Entry<String, String[]> data = dataMap.get(i);
             // 在索引2的位置创建行
             XSSFRow rowValue = sheet.createRow(n + 3);
-            String key = iterator.next();
-            String[] dataList = dataMap.get(key);
+            String key = data.getKey();
+            String[] dataList = data.getValue();
             XSSFCell cell = rowValue.createCell(0);
             // 定义单元格为字符串类型
             cell.setCellType(CellType.NUMERIC);
             // 在单元格中输入一些内容
             cell.setCellValue(key);
-            for (int i = 0; i < dataList.length; i++) {
+            for (int j = 0; j < dataList.length; j++) {
                 // 在索引0的位置创建单元格（左上端）
-                XSSFCell cellX = rowValue.createCell(i + 1);
+                XSSFCell cellX = rowValue.createCell(j + 1);
                 // 定义单元格为字符串类型
                 cellX.setCellType(CellType.NUMERIC);
                 // 在单元格中输入一些内容
-                cellX.setCellValue(dataList[i]);
+                cellX.setCellValue(dataList[j]);
             }
             n++;
         }
@@ -238,7 +238,7 @@ public class ExcelUtil {
         return datalist;
     }
 
-    public static Map<String, String[]> getData(String reportDir) {
+    public static List<Map.Entry<String, String[]>> getData(String reportDir) {
         Map<String, String[]> data = new HashMap<>();
         ReportUtil.getJs(reportDir);
         Map<String, String> result = ReportUtil.resultByThreads;
@@ -250,6 +250,20 @@ public class ExcelUtil {
                 data.put(keyNow, sum);
             }
         }
-        return data;
+        List<Map.Entry<String, String[]>> list = new ArrayList<>(data.entrySet());
+        // 使用list.sort()排序，按key排序
+        list.sort(new Comparator<Map.Entry<String, String[]>>() {
+            @Override
+            public int compare(Map.Entry<String, String[]> o1, Map.Entry<String, String[]> o2) {
+                int res = Integer.parseInt(o1.getKey().split("_")[0]) - Integer.parseInt(o2.getKey().split("_")[0]);
+                if (res > 0) {
+                    return 1;
+                } else if (res < 0) {
+                    return -1;
+                }
+                return 0;
+            }
+        });
+        return list;
     }
 }
