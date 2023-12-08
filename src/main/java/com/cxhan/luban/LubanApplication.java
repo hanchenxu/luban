@@ -66,7 +66,11 @@ public class LubanApplication {
         System.out.println("  命令：java -jar luban-0.0.1-SNAPSHOT.jar jmeter test [jmxFileName] [runConfigPath]");
         System.out.println("  参数：jmeter-使用jmeter工具，test-构造脚本，jmxFileName-已生成的jmx文件名称，runConfigPath-配置文件");
         System.out.println("  示例：java -jar luban-0.0.1-SNAPSHOT.jar jmeter test /home/test/demo.jmx /home/test/runConfig.properties");
-        System.out.println("功能2：将多次执行结果汇总生成excel");
+        System.out.println("功能2：定时执行调度用 shell 脚本");
+        System.out.println("  命令：java -jar luban-0.0.1-SNAPSHOT.jar jmeter run [shellScriptPath] [executionTimeStr]");
+        System.out.println("  参数：jmeter-使用jmeter工具，run-定时执行，shellScriptPath-shell脚本绝对路径(需要有可执行权限)，executionTimeStr-定时执行的时间点");
+        System.out.println("  示例：java -jar luban-0.0.1-SNAPSHOT.jar jmeter run /home/test/auto_run_jmeter.sh \"2023-12-08 14:23:48\"");
+        System.out.println("功能3：将多次执行结果汇总生成excel");
         System.out.println("  命令：java -jar luban-0.0.1-SNAPSHOT.jar jmeter report [reportFileName] [reportFilePath]");
         System.out.println("  参数：jmeter-使用jmeter工具，report-生成报告，reportFileName-要生成的报告的excel文件，reportFilePath-执行结果所在目录");
         System.out.println("  示例：java -jar luban-0.0.1-SNAPSHOT.jar jmeter report report.xlsx /home/test");

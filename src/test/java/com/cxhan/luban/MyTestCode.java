@@ -1,66 +1,62 @@
 package com.cxhan.luban;
 
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 public class MyTestCode {
     public static void main(String[] args) {
-        Map<String, String[]> data = new HashMap<>();
+        // 设置要执行的Shell脚本路径
+        String shellScriptPath = "/Users/hancx/Desktop/jmeter/baidu-1701843767486/auto_run_jmeter.sh";
 
-        data.put("200_10_aa", new String[]{"200", "aa"});
-        data.put("200_10_bb", new String[]{"200", "bb"});
-        data.put("200_10_cc", new String[]{"200", "cc"});
+        // 设置要执行的具体时间点的字符串格式
+        String executionTimeStr = "2023-12-08 14:02:00";
 
+        // 将字符串解析为LocalDateTime对象
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        LocalDateTime executionTime = LocalDateTime.parse(executionTimeStr, formatter);
 
-        data.put("100_10_aa", new String[]{"100", "aa"});
-        data.put("100_10_bb", new String[]{"100", "bb"});
-        data.put("100_10_cc", new String[]{"100", "cc"});
+        // 获取当前时间
+        LocalDateTime now = LocalDateTime.now();
 
+        // 计算距离下一个执行时间点的时间间隔
+        long initialDelay = calculateInitialDelay(now, executionTime);
 
-        data.put("300_10_aa", new String[]{"300", "aa"});
-        data.put("300_10_bb", new String[]{"300", "bb"});
-        data.put("300_10_cc", new String[]{"300", "cc"});
+        // 创建ScheduledExecutorService
+        ScheduledExecutorService executorService = Executors.newSingleThreadScheduledExecutor();
 
-        List<Map.Entry<String, String[]>> list = new ArrayList<>(data.entrySet());
-        // 使用list.sort()排序，按key排序
-        list.sort(new Comparator<Map.Entry<String, String[]>>() {
-            @Override
-            public int compare(Map.Entry<String, String[]> o1, Map.Entry<String, String[]> o2) {
-                int res = Integer.parseInt(o1.getKey().split("_")[0]) - Integer.parseInt(o2.getKey().split("_")[0]);
-                if (res > 0) {
-                    return 1;
-                } else if (res < 0) {
-                    return -1;
-                }
-                return 0;
+        // 使用schedule方法在指定的时间点执行任务
+        executorService.schedule(() -> {
+            try {
+                // 执行Shell脚本
+                Process process = Runtime.getRuntime().exec(shellScriptPath);
+                // 可以添加更多的逻辑，例如等待脚本执行完成等
+                process.waitFor();
+                // 可以添加日志或其他处理逻辑
+                System.out.println("Shell脚本执行成功！");
+            } catch (IOException | InterruptedException e) {
+                e.printStackTrace();
+                // 可以添加错误处理逻辑
+                System.err.println("执行Shell脚本时发生错误：" + e.getMessage());
             }
-        });
+        }, initialDelay, TimeUnit.SECONDS);
 
-        System.out.println(list);
+        // 关闭ScheduledExecutorService，释放资源
+        executorService.shutdown();
+    }
 
-        List<String> groupList = new ArrayList<>();
-        List<Map.Entry<String, String[]>> a = new ArrayList<>();
-        for (int i = 0; i < list.size(); i++) {
-            Map.Entry<String, String[]> temp = list.get(i);
-            String key = temp.getKey();
-            String sampleName = key.split("_")[2];
-            if(!groupList.contains(sampleName)){
-                groupList.add(sampleName);
-            }
+    private static long calculateInitialDelay(LocalDateTime now, LocalDateTime executionTime) {
+        // 如果当前时间已经过了执行时间点，则计算下一个执行时间点
+        if (now.isAfter(executionTime)) {
+            executionTime = executionTime.plusDays(1);
         }
-        System.out.println(groupList);
-        for (int i = 0; i < groupList.size(); i++) {
-            String sampleName = groupList.get(i);
-            for (int j = 0; j < list.size(); j++) {
-                Map.Entry<String, String[]> temp = list.get(j);
-                String key = temp.getKey();
-                String value = temp.getValue()[0];
-                if(key.split("_")[2].equals(sampleName)){
-                    System.out.println(key + " : " + value);
-                    a.add(temp);
-                }
-            }
-        }
-        System.out.println(a);
+
+        return now.until(executionTime, ChronoUnit.SECONDS);
     }
 }
