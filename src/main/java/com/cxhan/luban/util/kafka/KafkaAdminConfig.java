@@ -13,8 +13,8 @@ public class KafkaAdminConfig {
     /**
      * 读取kafka地址配置
      */
-    @Value("${spring.kafka.bootstrap-servers}")
-    private String kafkaServerURL;
+//    @Value("${spring.kafka.bootstrap-servers}")
+    private String kafkaServerURL = "127.0.0.1:9092";
 
     /**
      * 注入一个kafka管理实例
